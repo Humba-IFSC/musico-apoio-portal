@@ -118,7 +118,7 @@ Criados os 3 documentos táticos de planejamento e captação (mantidos fora do 
 - [ ] **Downloads de PDFs Públicos:** Adicionar na página `apostilas.html` e `tecnologia-social.html` os links de download das apostilas finais e do *Manual de Implementação* assim que revisados para difusão pública.
 - [ ] **Expansão 2027:** Quando as novas iniciativas de 2027 deixarem de ser sigilosas, acionar o agente `maestro-web-musico-apoio` para criar as subpáginas dedicadas dentro do submenu **Projetos ▾** e atualizar a **Agenda 2027**.
 - [ ] **Integração com o Portal Ensino IFSC:** Substituir ou redirecionar o antigo `musico-apoio/index.html` para o novo domínio público do portal após a publicação definitiva.
-- [ ] **Subdomínio Institucional IFSC (`musicoapoio.sj.ifsc.edu.br`):** Protocolar alinhamento na DIRCOM e chamado técnico na DTIC (`chamados.ifsc.edu.br`) usando o roteiro abaixo, e atualizar o QR Code do Dossiê após a ativação.
+- [ ] **Domínio Próprio (`.mus.br` / `.com.br`) + Página-Vitrine no Portal IFSC (DIRCOM):** Registrar domínio próprio no Registro.br (ex.: `musicodeapoio.mus.br` — verificado **LIVRE** em 12/12/2026, R$ 40/ano), vincular gratuitamente como *Custom Domain* no Cloudflare Workers, responder à Nadia (DIRCOM) solicitando a página institucional enxuta em `ifsc.edu.br/web/campus-sao-jose/` com link para o portal externo e atualizar o QR Code do Dossiê Executivo.
 
 ### 🎬 Estratégia Simplificada para Divulgação do E-book, Oficinas e Vídeos 2026 (Menores · LGPD · ECA — Via Institucional)
 
@@ -129,43 +129,44 @@ Criados os 3 documentos táticos de planejamento e captação (mantidos fora do 
 
 ---
 
-## 🏛️ Roteiro para Solicitação de Subdomínio Institucional IFSC (DTIC / DIRCOM)
+## 🏛️ Estratégia Híbrida: Domínio Próprio (`.mus.br` / `.com.br`) + Página-Vitrine na DIRCOM/IFSC
 
-Para migrar futuramente do endereço provisório (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`) para um domínio oficial do instituto (sugestão: `musicoapoio.sj.ifsc.edu.br` ou `musicoapoio.ifsc.edu.br`), seguir as 4 etapas:
+### 1. Retorno Oficial da DIRCOM/IFSC (recebido antes de 12/12/2026)
+- A DIRCOM (atendimento por Nadia) informou que projetos e grupos de pesquisa recebem páginas internas no portal Liferay do próprio câmpus (ex.: `ifsc.edu.br/web/campus-florianopolis/pecce`) com edição liberada à equipe, e que **não faz redirecionamento de endereço do IFSC para sites externos**.
+- **Decisão estratégica (Modelo Híbrido):**
+  1. **Domínio próprio + Hospedagem Gratuita (Cloudflare Workers):** registrar domínio próprio (R$ 40/ano no Registro.br, sem pagar servidor) para manter 100% da liberdade técnica (calculadoras científicas PVC/Domo 2V, Estúdio Digital Web Audio, carrossel acessível, Alto Contraste, Conforto Sensorial TEA e pipeline `build_site.py`).
+  2. **Página-Vitrine Oficial no Portal do Câmpus São José (DIRCOM):** aceitar a criação de **1 página institucional enxuta** em `ifsc.edu.br/web/campus-sao-jose/musico-de-apoio` com o resumo oficial do projeto, Editais PROPPI/DAE, equipe e um link de acesso direto ao portal interativo externo (garantindo o selo oficial `.ifsc.edu.br` para editais e parlamentares).
 
-### 1. Alinhamento prévio no Câmpus São José
-- Comunicar a Direção-Geral (ou Direção de Ensino/Pesquisa/Extensão) do câmpus sobre o pedido do subdomínio para o **Programa Músico de Apoio**, citando os Editais nº 12/2025 e nº 16/2026/PROPPI/DAE.
-- Consultar previamente a Comunicação e a TI locais (CTIC) do câmpus para alinhar a abertura do chamado.
+### 2. Levantamento de Disponibilidade de Domínios (Verificado via RDAP Registro.br em 12/12/2026)
+- `musicodeapoio.mus.br` — **LIVRE** *(recomendado: categoria oficial de Música do Registro.br, aceita CPF, R$ 40/ano, sem conotação comercial `.com`)*
+- `musicoapoio.mus.br` — **LIVRE**
+- `projetomusicodeapoio.mus.br` — **LIVRE**
+- `musicodeapoio.com.br` — **LIVRE**
+- `musicoapoio.com.br` — **LIVRE**
+- `projetomusicodeapoio.com.br` — **LIVRE**
 
-### 2. Validação do canal junto à Comunicação (DIRCOM)
-- Pela Política de Comunicação do IFSC, novos sites e subdomínios de projetos passam pela análise da DIRCOM (identidade visual, objetivos institucionais, acessibilidade e servidores responsáveis).
-- Enviar consulta/validação para `suporte.comunicacao@ifsc.edu.br` (ou via comunicação do câmpus) com o link da prévia atual (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`), destacando a conformidade integral com o **Manual da Marca IFSC 2017**, acessibilidade **eMAG 3.1 / WCAG 2.2 AA + VLibras** e **LGPD/ECA**.
+*(Evitar usar a sigla `ifsc` no domínio particular para manter conformidade com a Política de Marca da DIRCOM.)*
 
-### 3. Abertura de chamado técnico na DTIC
-- Acessar **https://chamados.ifsc.edu.br** com as credenciais da Intranet e abrir chamado direcionado à **DTIC — Infraestrutura / Redes / Hospedagem de Portais** (contato institucional: `dtic@ifsc.edu.br`).
-- Deixar abertas as duas opções técnicas compatíveis com a política da DTIC:
-  - **Opção A — Hospedagem estática nos servidores do IFSC:** site 100% estático (HTML5, CSS3, JS puro e PNGs, sem banco de dados ou backend PHP), sem risco de segurança de servidor.
-  - **Opção B — Apontamento DNS (`CNAME`):** criação de registro `CNAME` de `musicoapoio.sj.ifsc.edu.br` para hospedagem externa aprovada (Cloudflare / GitHub Pages, com *Custom Domain* e HTTPS automático).
+### 3. Passos de Ativação após Registro no Registro.br (~15 min)
+1. Registrar o domínio escolhido no **[Registro.br](https://registro.br)** (R$ 40/ano).
+2. Adicionar o domínio na conta gratuita do **Cloudflare** (onde o Worker `musico-apoio-ifsc-sje` já está ativo) e apontar os 2 Nameservers do Cloudflare no painel do Registro.br.
+3. Vincular o domínio em **Workers & Pages → `musico-apoio-ifsc-sje` → Settings → Domains & Routes → Custom Domain** (HTTPS automático e gratuito).
+4. Atualizar a URL na descrição do YouTube (`@musicoapoioifscsje`), na página-vitrine do IFSC e regenerar o QR Code do `DOSSIE_EXECUTIVO_CAPTACAO_2027.pdf`.
 
-### 4. Configuração final após a aprovação
-- **Se hospedagem interna no IFSC:** fornecer o pacote estático gerado em `musico-apoio/site-2027/` (ou o repositório público `https://github.com/Humba-IFSC/musico-apoio-portal`).
-- **Se apontamento `CNAME`:** vincular o domínio institucional nas configurações da hospedagem e acionar o agente `maestro-web-musico-apoio` para atualizar URLs, documentação e o QR Code do Dossiê Executivo.
+### 4. Rascunho Pronto de Resposta à Nadia (DIRCOM/IFSC)
 
-### Modelo Pronto de Texto para o Chamado (`chamados.ifsc.edu.br`)
-
-> **Assunto:** Solicitação de subdomínio institucional (`musicoapoio.sj.ifsc.edu.br`) — Projeto Músico de Apoio (Câmpus São José)
+> **Assunto:** Re: Solicitação de página institucional — Projeto de Pesquisa Músico de Apoio (Câmpus São José)
 >
-> Prezados(as),
+> Olá, Nadia, boa tarde! Muito obrigado pelo retorno e pelos exemplos.
 >
-> Solicito a criação do subdomínio institucional **`musicoapoio.sj.ifsc.edu.br`** (ou alternativa padrão recomendada pela DTIC/DIRCOM) para publicação do portal do **Programa Músico de Apoio & Sinfonia da Permanência**, projeto de extensão e pesquisa do **IFSC Câmpus São José** (Editais nº 12/2025 e nº 16/2026/PROPPI/DAE).
+> Compreendemos perfeitamente a política de não redirecionamento. Nesse sentido, gostaríamos de solicitar a criação de **uma página institucional inicial** para o **Projeto de Pesquisa Músico de Apoio** (Editais nº 12/2025 e nº 16/2026/PROPPI/DAE) dentro do portal do **Câmpus São José** (sugestão de endereço: `ifsc.edu.br/web/campus-sao-jose/musico-de-apoio`).
 >
-> - **Prévia atual para avaliação:** https://musico-apoio-ifsc-sje.hloliveira.workers.dev
-> - **Repositório público (código-fonte):** https://github.com/Humba-IFSC/musico-apoio-portal
-> - **Arquitetura técnica:** site 100% estático (HTML5, CSS3 e JavaScript puro — sem banco de dados, sem backend e sem coleta de dados pessoais).
-> - **Conformidade institucional:** Manual da Marca IFSC 2017, diretrizes de acessibilidade eMAG 3.1 / WCAG 2.2 AA (Alto Contraste, atalhos eMAG, modo Conforto Sensorial TEA e VLibras) e conformidade LGPD/ECA.
-> - **Servidores responsáveis pela manutenção:** Prof. Humberto Luz Oliveira (desenvolvimento e atualização técnica) e Prof. Jorge Luiz Pereira (coordenação do projeto — Câmpus São José).
+> A ideia é manter nessa página do câmpus a apresentação oficial do projeto, equipe, editais e objetivos, além de disponibilizar um link complementar para o portal interativo aberto do projeto (onde hospedamos calculadoras científicas em JavaScript e ferramentas digitais de apoio às oficinas musicais).
 >
-> Fico à disposição para seguir o modelo recomendado pela DTIC — seja via **hospedagem estática nos servidores do IFSC** ou via **apontamento DNS (`CNAME`)** — bem como para eventuais ajustes solicitados pela DIRCOM.
+> **Menu lateral inicial solicitado:** apenas a página principal (*Início / Apresentação*).  
+> **Servidores para acesso de edição:** Prof. Humberto Luz Oliveira (`humberto.oliveira@ifsc.edu.br` — confirmar e-mail institucional) e Prof. Jorge Luiz Pereira (coordenador do projeto).
+>
+> Agradecemos desde já pela atenção!
 >
 > Atenciosamente,  
 > **Prof. Humberto Luz Oliveira**  
