@@ -1,7 +1,7 @@
-# 📌 Ponto de Parada — Portal Programa Músico de Apoio & Sinfonia da Permanência
+# 📌 Ponto de Parada — Portal Projeto Músico de Apoio & Sinfonia da Permanência
 
-**Última atualização válida:** 22/11/2026 (21h55)  
-**Versão atual do site:** `v3.2` (Arquitetura Multipágina Guarda-Chuva 13 páginas · Vitrine de Prospecção & Parcerias 2027 + Sala de Estratégia Interna em `musico-apoio/Prospectar/`)  
+**Última atualização válida:** 12/12/2026 (19h30)  
+**Versão atual do site:** `v3.6` (Arquitetura Multipágina 14 páginas · Carrossel Multimídia Acessível + Galeria Filtrável `galeria.html` + 7 vídeos YouTube `@musicoapoioifscsje` + 7 fotos WebP otimizadas + Cloudflare Workers Version ID `b0c6cb8a-bf3e-448d-8383-d77f837d8811`)  
 **Desenvolvido por:** Prof. Humberto Luz Oliveira — IFSC Câmpus São José  
 **Diretório local do portal:** `musico-apoio/site-2027/`  
 **Repositório GitHub (Público):** https://github.com/Humba-IFSC/musico-apoio-portal  
@@ -26,7 +26,43 @@ Para manter 100% do design gráfico (cores IFSC, tipografia Open Sans, acessibil
 
 ---
 
-## ✅ Histórico do que foi Concluído na Última Sessão Válida (22/11/2026 — Prospecção & Vitrine `v3.2`)
+## ✅ Histórico do que foi Concluído na Última Sessão Válida (12/12/2026 — Carrossel Multimídia Acessível & Galeria `v3.6`)
+
+- **Canal oficial criado e integrado (`@musicoapoioifscsje`):** link do canal `https://www.youtube.com/@musicoapoioifscsje` adicionado ao rodapé global das **14 páginas**, à vitrine da Home, à página da Banda RAC & Roll e à nova página `galeria.html`.
+- **Otimização das 7 fotografias em `assets/img/galeria/`:** conversão para `.webp` leve com remoção das barras de player de vídeo nas capturas de tela e nomes semânticos (redução de **4,0 MB → 694 KB**, **-83%**), preservando proporção 3:4 nas 3 fotos verticais.
+- **Catálogo central de mídia (`scripts/galeria_dados.json`):** 14 registros catalogados (7 vídeos do YouTube sob demanda + 7 fotos `.webp` com textos `alt` descritivos e legendas de impacto), permitindo adicionar novos vídeos futuramente em segundos.
+- **Componente Carrossel Acessível (`assets/css/style.css` e `assets/js/main.js`):** navegação manual (botões, indicadores numerados, teclado `ArrowLeft`/`ArrowRight` e touch swipe), **zero autoplay** (TEA/NAPNE), reset automático de vídeo ao trocar de slide, fachada YouTube com capa real (`youtube-nocookie.com`, `mute=1`) e compatibilidade total com **Alto Contraste (WCAG AAA)** e **Conforto Sensorial**.
+- **Inserção estratégica em 3 camadas via `scripts/build_site.py`:**
+  1. `index.html`: Vitrine audiovisual de destaque (8 itens) logo abaixo do Hero com CTA para `galeria.html` e `parcerias.html`.
+  2. `parcerias.html`: Mini-carrossel de provas visuais (4 itens) voltado a editais, emendas parlamentares e empresas parceiras.
+  3. `projeto-rac-and-roll.html`: Carrossel dedicado da Banda RAC & Roll (7 itens).
+  4. **Nova página `galeria.html`** (no submenu *Eventos ▾*): acervo completo (14 registros) com botões de filtro acessíveis (`Todos`, `Músico de Apoio`, `Banda RAC & Roll`, `Eventos IFSC`, `Somente Vídeos`, `Somente Fotos`).
+- **Validação & Publicação (`v3.6`):** 14/14 páginas regeneradas (`LINK CHECK OK` para links internos e assets locais), `node --check` aprovado em `main.js` e `calculadoras.js`, zero atributo `autoplay`, zero `Prof. Dr.`, VLibras e crédito de rodapé conferidos em 100% das páginas. Deploy concluído no Cloudflare Workers (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`, Version ID: `b0c6cb8a-bf3e-448d-8383-d77f837d8811`) e sincronizado com o GitHub.
+
+### Histórico Anterior (`v3.5` · 07/12/2026 — Correção Terminológica Institucional)
+
+- **Substituição global de "Programa" / "Programa Guarda-Chuva" por "Projeto" / "Projeto de Pesquisa" em 100% das 13 páginas (`scripts/build_site.py`):**
+  - Cabeçalho global (`<title>` e `.brand-subtitle`): atualizado para `Projeto Músico de Apoio — IFSC São José` e `Projeto de Pesquisa · IFSC São José`.
+  - Rodapé global (13 páginas): atualizado para `Projeto Músico de Apoio & Sinfonia da Permanência` e `Projeto de Pesquisa com fins educacionais e de bem-estar estudantil (Editais nº 12/2025 e nº 16/2026/PROPPI/DAE — Reitoria IFSC)`.
+  - `index.html`, `projeto.html`, `projeto-rac-and-roll.html`, `projetos-futuros.html`, `parcerias.html`, `eventos-2027.html`, `apostilas.html` e metadados (`<meta name="description">`): removidas todas as menções a "Programa" e "Guarda-Chuva", explicitando o caráter de projeto de pesquisa com fins educacionais e de bem-estar ao jovem educando desenvolvido com recursos do edital PROPPI/DAE via Reitoria.
+- **Validação & Publicação (`v3.5`):** 13/13 páginas regeneradas (`LINK CHECK OK`), sintaxe JS verificada (`main.js` e `calculadoras.js`), zero ocorrências de `programa`, `guarda-chuva`, `autoplay` (atributo) ou `Prof. Dr.`. Deploy concluído no Cloudflare Workers (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`, Version ID: `d324d5f4-d5bc-47a4-9bc6-0a3b4cc2e2f8`).
+
+### Histórico Anterior (`v3.4` · 26/11/2026 — Transparência no Uso de IAG)
+
+- **Nota global no rodapé (13 páginas via `scripts/build_site.py`):** mantido o crédito original e adicionada a menção *"Desenvolvimento experimental e testes de acessibilidade assistidos por IAG (Google), sob validação humana"* linkando diretamente para `equipe.html#declaracao-etica`.
+- **Cláusula completa em `equipe.html` (`#declaracao-etica`):** adicionada à caixa de declarações institucionais a cláusula de transparência no uso de Inteligência Artificial Generativa (IAG) da Google para desenvolvimento de código estático e testes de acessibilidade (eMAG 3.1 / WCAG 2.2 AA / TEA-NAPNE), reafirmando concepção pedagógica, validação humana e zero submissão de dados pessoais de estudantes.
+- **Design System & Gerador (`assets/css/style.css` e `scripts/build_site.py`):** estilização de contraste WCAG AA/AAA em `.footer-bottom a`, `scroll-margin-top: 96px` em `.ethics-box[id]` e suporte a `#fragment` no validador de links internos do `build_site.py`.
+- **Validação & Publicação (`v3.4`):** 13/13 páginas regeneradas (`LINK CHECK OK`), sintaxe JS verificada (`main.js` e `calculadoras.js`), zero atributo `autoplay` e zero `Prof. Dr.`. Deploy concluído no Cloudflare Workers (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`, Version ID: `b384913c-c910-4f23-a511-b152d1d144c8`).
+
+### Histórico Anterior (`v3.3` · 25/11/2026 — Integração Recíproca NeDEC)
+
+- **Link recíproco (mão dupla) com o NeDEC / CNPq (`https://ensino-ifsc.hloliveira.workers.dev/nedec/`):**
+  - Rodapé global das **13 páginas** (`scripts/build_site.py`): adicionado link institucional **`Grupo de Pesquisa NeDEC — IFSC / CNPq ↗`** em *Acervos e Links Institucionais*.
+  - **`projeto.html`:** adicionado link direto **`Ficha oficial do projeto no NeDEC / CNPq ↗`** (`https://ensino-ifsc.hloliveira.workers.dev/nedec/projetos.html#musico-apoio-pesquisa`) no card principal *Músico de Apoio (Pesquisa & Tutoria)*.
+  - **`equipe.html`:** referência ao **`NeDEC`** no card do **Prof. Humberto Luz Oliveira** transformada em link clicável para `https://ensino-ifsc.hloliveira.workers.dev/nedec/`.
+- **Validação & Publicação (`v3.3`):** 13/13 páginas regeneradas via `scripts/build_site.py`, `LINK CHECK OK` (100% dos links internos válidos), sintaxe JS verificada (`main.js` e `calculadoras.js`), zero atributo `autoplay` e zero `Prof. Dr.`. Deploy concluído no Cloudflare Workers (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`, Version ID: `d5d9e397-8a70-4518-ac1e-fc0ac0123747`) em sincronia com o deploy do NeDEC (`https://ensino-ifsc.hloliveira.workers.dev/nedec/`, Version ID: `7dbb49bb-0f1e-4867-aefc-57ea8d154cac`).
+
+### Histórico Anterior (`v3.2` · 22/11/2026 — Prospecção & Vitrine)
 
 ### 1. Sala de Estratégia Interna (`musico-apoio/Prospectar/` — Estritamente Local / Privado)
 Criados os 3 documentos táticos de planejamento e captação (mantidos fora do site público e fora do GitHub público):
@@ -63,11 +99,19 @@ Criados os 3 documentos táticos de planejamento e captação (mantidos fora do 
 ## 📋 Próximos Passos Sugeridos (Backlog para Próximas Sessões)
 
 - [x] **Publicação Oficial (Deploy):** Repositório GitHub público criado (`https://github.com/Humba-IFSC/musico-apoio-portal`) e publicado no Cloudflare (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`), 100% aberto e sem senha de acesso. ✅ CONCLUÍDO (21/11/2026; URL renomeada em 22/11/2026)
+- [ ] **E-book Vol. 1 das Oficinas (3 Músicas), Detalhamento Didático e Vídeos dos Eventos 2026:** Publicar no portal (`apostilas.html`, `oficinas.html` e `eventos.html`) o E-book completo das oficinas (*Sangue Latino*, *La Bella Luna* e *Preta Pretinha* — Edição Inclusiva NAPNE + Oficina Avançada), o detalhamento pedagógico das oficinas realizadas e os vídeos de ensaios e apresentações de 2026 (23ª SNCT/8ª MCC, Aulão de Vestibular e Feira de Jogos 2026.2), aplicando a estratégia simplificada de conformidade LGPD/ECA abaixo (divulgação cultural/extensionista institucional, sem necessidade de trâmite no CEPSH).
 - [ ] **Galeria de Imagens Autorizadas:** Inserir fotos da Sala de Música, da Banda RAC & Roll e dos eventos (somente com TALE/autorização de imagem, respeitando LGPD/ECA).
 - [ ] **Downloads de PDFs Públicos:** Adicionar na página `apostilas.html` e `tecnologia-social.html` os links de download das apostilas finais e do *Manual de Implementação* assim que revisados para difusão pública.
 - [ ] **Expansão 2027:** Quando as novas iniciativas de 2027 deixarem de ser sigilosas, acionar o agente `maestro-web-musico-apoio` para criar as subpáginas dedicadas dentro do submenu **Projetos ▾** e atualizar a **Agenda 2027**.
 - [ ] **Integração com o Portal Ensino IFSC:** Substituir ou redirecionar o antigo `musico-apoio/index.html` para o novo domínio público do portal após a publicação definitiva.
 - [ ] **Subdomínio Institucional IFSC (`musicoapoio.sj.ifsc.edu.br`):** Protocolar alinhamento na DIRCOM e chamado técnico na DTIC (`chamados.ifsc.edu.br`) usando o roteiro abaixo, e atualizar o QR Code do Dossiê após a ativação.
+
+### 🎬 Estratégia Simplificada para Divulgação do E-book, Oficinas e Vídeos 2026 (Menores · LGPD · ECA — Via Institucional)
+
+1. **Enquadramento simples (por que não exige trâmite no CEPSH):** a submissão ao Comitê de Ética (CEPSH — Res. CNS nº 510/2016) aplica-se a *pesquisas científicas com coleta e análise de dados individuais de seres humanos* para publicação acadêmica. Já a **divulgação institucional, cultural e extensionista** de materiais didáticos, oficinas e apresentações artísticas públicas não é pesquisa com sujeitos e segue diretamente o regime do **ECA (Art. 17)**, da **LGPD (Art. 14)** e do **Termo de Autorização de Uso de Imagem e Voz** padrão do IFSC/DIRCOM.
+2. **Faixa 1 — Publicação imediata (risco zero, sem exposição de imagem de menores):** publicar imediatamente no portal o E-book Vol. 1 das 3 músicas (*Sangue Latino*, *La Bella Luna* e *Preta Pretinha*), o detalhamento didático-pedagógico das oficinas e os vídeos já veiculados em canais oficiais do IFSC (como o *Aulão de Vestibular* no YouTube oficial do câmpus), incorporados via fachada `.video-facade` (sem `autoplay`).
+3. **Faixa 2 — Vídeos de ensaios e apresentações com estudantes menores (caminho administrativo simples):** verificar com a Secretaria/Direção se já há autorização institucional de uso de imagem firmada na matrícula ou colher o **Termo Simples de Autorização de Uso de Imagem e Voz** assinado pelo responsável legal (menores de 18 anos) e pelo próprio discente (maiores), com finalidade estritamente cultural/extensionista de divulgação do projeto — mantendo a **vedação absoluta** de associar imagem ou nome a condição socioeconômica (IVS) ou atendimento no NAPNE.
+4. **Faixa 3 — Alternativa imediata para trechos sem termo assinado + Direitos Autorais:** nos ensaios ou apresentações em que algum participante ainda não possua termo assinado, priorizar planos abertos de eventos públicos institucionais sem destaque individualizado, enquadramentos focados nos **instrumentos e mãos** (tutoriais práticos) ou aplicação pontual de **desfoque facial (blur)**; quanto aos direitos autorais das obras musicais (Lei nº 9.610/1998), não hospedar arquivos `.mp3`/`.mp4` de *covers* diretamente no Cloudflare (incorporar via YouTube com gestão automática de direitos ou link institucional).
 
 ---
 

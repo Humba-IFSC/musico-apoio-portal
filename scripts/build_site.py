@@ -1,7 +1,12 @@
+import html as html_lib
+import json
 import re
 from pathlib import Path
 
 OUT = Path("/media/humba/Projetos/Meus_Projetos/ensino-ifsc/musico-apoio/site-2027")
+MEDIA_CATALOG = json.loads((OUT / "scripts" / "galeria_dados.json").read_text(encoding="utf-8"))
+MEDIA_ITEMS = MEDIA_CATALOG["items"]
+YT_CHANNEL_URL = MEDIA_CATALOG["channel_url"]
 
 # Estrutura central de navegação (Menu Horizontal + Submenus Verticais Expansíveis)
 # Para adicionar uma nova subpágina no futuro, basta acrescentar uma tupla na lista "sub"!
@@ -24,6 +29,7 @@ NAV_STRUCTURE = [
         "sub": [
             ("eventos.html", "Portfólio 2026 (Realizados)", "SNCT/MCC, Aulão de Vestibular Live e Feira de Jogos"),
             ("eventos-2027.html", "Agenda &amp; Eventos 2027", "Calendário anual de apresentações e participações previstas"),
+            ("galeria.html", "Galeria de Vídeos &amp; Fotos", "Carrossel e acervo audiovisual do Músico de Apoio e Banda RAC &amp; Roll"),
         ],
     },
     {
@@ -77,7 +83,7 @@ def render_shell(filename, page_title, meta_desc, body_html, extra_scripts=""):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{page_title} | Programa Músico de Apoio — IFSC São José</title>
+  <title>{page_title} | Projeto Músico de Apoio — IFSC São José</title>
   <meta name="description" content="{meta_desc}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,7 +125,7 @@ def render_shell(filename, page_title, meta_desc, body_html, extra_scripts=""):
         </div>
         <div class="brand-text">
           <span class="brand-title">Músico de Apoio</span>
-          <span class="brand-subtitle">Programa Guarda-Chuva · IFSC São José</span>
+          <span class="brand-subtitle">Projeto de Pesquisa · IFSC São José</span>
         </div>
       </a>
 
@@ -155,9 +161,9 @@ def render_shell(filename, page_title, meta_desc, body_html, extra_scripts=""):
         <div>
           <img src="assets/img/ifsc-horizontal-branco.png" alt="Instituto Federal de Santa Catarina — IFSC" class="footer-logo" width="128" height="44">
           <p style="font-size:0.86rem;color:var(--text-on-dark-muted);margin:0;max-width:44ch;">
-            <strong>Programa Músico de Apoio &amp; Sinfonia da Permanência</strong><br>
+            <strong>Projeto Músico de Apoio &amp; Sinfonia da Permanência</strong><br>
             Instituto Federal de Santa Catarina — Câmpus São José.<br>
-            Pesquisa Aplicada, Cultura e Tecnologia Social (Editais nº 12/2025 e nº 16/2026/PROPPI/DAE).
+            Projeto de Pesquisa com fins educacionais e de bem-estar estudantil (Editais nº 12/2025 e nº 16/2026/PROPPI/DAE — Reitoria IFSC).
           </p>
         </div>
 
@@ -167,7 +173,7 @@ def render_shell(filename, page_title, meta_desc, body_html, extra_scripts=""):
             <li><a href="projeto.html">Projetos (Músico de Apoio · RAC &amp; Roll · 2027)</a></li>
             <li><a href="parcerias.html">Parcerias &amp; Captação 2027 (Emendas / FEESC / Empresas)</a></li>
             <li><a href="oficinas.html">Oficinas &amp; Estúdio Digital</a></li>
-            <li><a href="eventos.html">Eventos (Portfólio 2026 · Agenda 2027)</a></li>
+            <li><a href="eventos.html">Eventos (Portfólio 2026 · Agenda 2027 · Galeria)</a></li>
             <li><a href="tecnologia-social.html">Tecnologia Social &amp; Apostilas</a></li>
             <li><a href="sinfonia-inovacao.html">Sinfonia &amp; Inovação (Calculadoras · BNCC)</a></li>
             <li><a href="equipe.html">Equipe e Ética</a></li>
@@ -178,6 +184,8 @@ def render_shell(filename, page_title, meta_desc, body_html, extra_scripts=""):
           <h3>Acervos e Links Institucionais</h3>
           <ul class="footer-links">
             <li><a href="https://www.ifsc.edu.br/web/campus-sao-jose" target="_blank" rel="noopener noreferrer">Portal IFSC Câmpus São José ↗</a></li>
+            <li><a href="https://www.youtube.com/@musicoapoioifscsje" target="_blank" rel="noopener noreferrer">Canal Oficial no YouTube (@musicoapoioifscsje) ↗</a></li>
+            <li><a href="https://ensino-ifsc.hloliveira.workers.dev/nedec/" target="_blank" rel="noopener noreferrer">Grupo de Pesquisa NeDEC — IFSC / CNPq ↗</a></li>
             <li><a href="https://drive.google.com/drive/folders/19b-qqgw5ElqcGSa6ewLfSHoE83AjjyEx?usp=sharing" target="_blank" rel="noopener noreferrer">Acervo SNCT / MCC 2026 ↗</a></li>
             <li><a href="https://www.youtube.com/live/t1BAm_mXt-0" target="_blank" rel="noopener noreferrer">Aulão de Vestibular (YouTube Live) ↗</a></li>
             <li><a href="https://drive.google.com/drive/folders/1a1DQWz-fpDmJqDzLh6jj91_zjrW52owD?usp=drive_link" target="_blank" rel="noopener noreferrer">Gravações Feira de Jogos 2026.2 ↗</a></li>
@@ -187,7 +195,7 @@ def render_shell(filename, page_title, meta_desc, body_html, extra_scripts=""):
 
       <div class="footer-bottom">
         <span><strong>Desenvolvido por Prof. Humberto Luz Oliveira</strong> · IFSC Câmpus São José · Tecnologia Social Aberta (GitHub + Cloudflare Pages)</span>
-        <span>Em conformidade com eMAG 3.1, WCAG 2.2 AA, LGPD e Manual da Marca IFSC</span>
+        <span>eMAG 3.1 · WCAG 2.2 AA · LGPD · Manual IFSC · <a href="equipe.html#declaracao-etica">Desenvolvimento experimental e testes de acessibilidade assistidos por IAG (Google), sob validação humana</a></span>
       </div>
     </div>
   </footer>
@@ -238,6 +246,106 @@ def pager(prev_item, next_item):
     parts.append('      </nav>')
     return "\n".join(parts)
 
+def _esc(s):
+    return html_lib.escape(s or "", quote=True)
+
+def render_media_stage(item):
+    if item["type"] == "video":
+        yt_id = _esc(item["yt_id"])
+        title = _esc(item["title"])
+        alt = _esc(item["alt"])
+        dur = _esc(item.get("duration", "Vídeo"))
+        return f"""                <div class="media-stage">
+                  <div class="video-facade video-facade--thumb" aria-label="Player sob demanda: {title}">
+                    <img src="https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" alt="{alt}" class="video-facade__thumb-img" loading="lazy" width="480" height="360">
+                    <span class="video-duration-badge" aria-hidden="true">{dur}</span>
+                    <div class="video-facade__overlay">
+                      <button type="button" class="video-play-btn" data-yt-load="{yt_id}" data-yt-title="{title}">▶ Carregar Vídeo</button>
+                      <p class="video-facade__hint">Sob demanda · sem reprodução automática (inicia mudo)</p>
+                    </div>
+                  </div>
+                </div>"""
+    else:
+        src = _esc(item["src"])
+        alt = _esc(item["alt"])
+        stage_cls = "media-stage media-stage--portrait" if item.get("orientation") == "portrait" else "media-stage"
+        return f"""                <div class="{stage_cls}">
+                  <img src="{src}" alt="{alt}" class="carousel-photo" loading="lazy">
+                </div>"""
+
+def render_carousel(placement, carousel_id, aria_label, extra_ctas=""):
+    items = [it for it in MEDIA_ITEMS if placement in it.get("placements", [])]
+    if not items:
+        return ""
+    slides_html = []
+    dots_html = []
+    total = len(items)
+    for idx, it in enumerate(items):
+        active_cls = " is-active" if idx == 0 else ""
+        aria_hidden = "false" if idx == 0 else "true"
+        pill_cls = f"pill {it['badge_variant']}".strip() if it.get("badge_variant") else "pill"
+        stage_html = render_media_stage(it)
+        if it["type"] == "video":
+            yt_url = f"https://www.youtube.com/watch?v={_esc(it['yt_id'])}"
+            item_action = f'<a href="{yt_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Assistir no YouTube ↗</a>'
+        else:
+            item_action = '<a href="galeria.html" class="btn btn-secondary btn-sm">Ver Galeria Completa →</a>'
+        slides_html.append(f"""            <article class="carousel-slide{active_cls}" aria-hidden="{aria_hidden}" data-searchable>
+{stage_html}
+              <div class="carousel-info">
+                <span class="{pill_cls}">{_esc(it['badge'])}</span>
+                <h3>{_esc(it['title'])}</h3>
+                <p>{_esc(it['caption'])}</p>
+                <div class="carousel-info__actions">
+                  {item_action}
+                  {extra_ctas}
+                </div>
+              </div>
+            </article>""")
+        dot_active = " is-active" if idx == 0 else ""
+        dot_curr = "true" if idx == 0 else "false"
+        dots_html.append(
+            f'              <button type="button" class="carousel-dot{dot_active}" data-carousel-dot="{idx}" aria-label="Ir para o item {idx + 1} de {total}: {_esc(it["title"])}" aria-current="{dot_curr}">{idx + 1}</button>'
+        )
+    return f"""        <div class="media-carousel" id="{carousel_id}" data-carousel role="region" aria-roledescription="carrossel" aria-label="{_esc(aria_label)}" tabindex="0">
+          <div class="carousel-viewport">
+{chr(10).join(slides_html)}
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-nav-group">
+              <button type="button" class="btn btn-secondary btn-sm" data-carousel-prev aria-label="Item anterior">← Anterior</button>
+              <span class="carousel-counter" data-carousel-counter aria-hidden="true">1 / {total}</span>
+              <button type="button" class="btn btn-primary btn-sm" data-carousel-next aria-label="Próximo item">Próximo →</button>
+            </div>
+            <div class="carousel-dots" role="group" aria-label="Selecionar item do carrossel">
+{chr(10).join(dots_html)}
+            </div>
+            <p class="carousel-sensory-note">Navegação manual (setas ou botões) · Zero autoplay (TEA/eMAG)</p>
+            <span class="sr-only" data-carousel-live aria-live="polite"></span>
+          </div>
+        </div>"""
+
+def render_gallery_grid(items):
+    cards = []
+    for it in items:
+        pill_cls = f"pill {it['badge_variant']}".strip() if it.get("badge_variant") else "pill"
+        stage_html = render_media_stage(it)
+        if it["type"] == "video":
+            yt_url = f"https://www.youtube.com/watch?v={_esc(it['yt_id'])}"
+            foot = f'<div class="gallery-card__foot"><a href="{yt_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Assistir no YouTube ↗</a></div>'
+        else:
+            foot = ""
+        cards.append(f"""          <article class="gallery-card" data-gallery-item data-category="{_esc(it['category'])}" data-type="{_esc(it['type'])}" data-searchable>
+{stage_html}
+            <div class="gallery-card__body">
+              <span class="{pill_cls}">{_esc(it['badge'])}</span>
+              <h3>{_esc(it['title'])}</h3>
+              <p>{_esc(it['caption'])}</p>
+              {foot}
+            </div>
+          </article>""")
+    return "\n".join(cards)
+
 # ============================================================================
 # 1. INDEX.HTML — INÍCIO
 # ============================================================================
@@ -246,13 +354,13 @@ INDEX_BODY = """    <section class="hero" id="inicio" aria-labelledby="hero-head
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Programa Guarda-Chuva · PROPPI / DAE · IFSC Câmpus São José
+            Projeto de Pesquisa · Edital PROPPI/DAE (Reitoria) · IFSC Câmpus São José
           </div>
           <h1 id="hero-heading">
             Música por Pares, Inclusão e <span class="highlight">Eco-Lutheria Científica</span> no Ensino Médio Integrado
           </h1>
           <p class="hero__lead">
-            O <strong>Programa Músico de Apoio</strong> abriga projetos de pesquisa, formação musical por pares, bandas estudantis e parcerias interdisciplinares — como a <strong>Banda RAC &amp; Roll</strong> e o projeto parceiro <strong>Sinfonia da Permanência</strong>, de autoria de <strong>Fábio Henrique de Carvalho Bartelega</strong>.
+            O <strong>Projeto Músico de Apoio</strong> é um projeto de pesquisa com fins educacionais e de bem-estar ao jovem educando da comunidade do IFSC Câmpus São José, desenvolvido com recursos do edital <strong>PROPPI/DAE via Reitoria</strong>, articulando formação musical por pares, bandas estudantis e parcerias interdisciplinares — como a <strong>Banda RAC &amp; Roll</strong> e o projeto parceiro <strong>Sinfonia da Permanência</strong>, de autoria de <strong>Fábio Henrique de Carvalho Bartelega</strong>.
           </p>
           <div class="hero__actions">
             <a href="projeto.html" class="btn btn-primary">Explorar Projetos →</a>
@@ -260,7 +368,7 @@ INDEX_BODY = """    <section class="hero" id="inicio" aria-labelledby="hero-head
             <a href="sinfonia-inovacao.html" class="btn btn-secondary">Calculadoras 2027</a>
           </div>
 
-          <div class="hero__metrics" aria-label="Principais indicadores do programa">
+          <div class="hero__metrics" aria-label="Principais indicadores do projeto">
             <div class="metric-item"><span class="metric-value">1 Sala</span><span class="metric-label">Sala de Música acústica permanente</span></div>
             <div class="metric-item"><span class="metric-value">3+ Projetos</span><span class="metric-label">Músico de Apoio, RAC &amp; Roll e Ciclo 2027</span></div>
             <div class="metric-item"><span class="metric-value">65 Barras</span><span class="metric-label">Domo Geodésico 2V (R = 2,0 m)</span></div>
@@ -315,17 +423,34 @@ INDEX_BODY = """    <section class="hero" id="inicio" aria-labelledby="hero-head
       </div>
     </section>
 
+    <section class="section" id="vitrine-audiovisual" aria-labelledby="vitrine-heading">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.75rem;">
+          <header class="section-header" style="margin-bottom:0;">
+            <span class="section-tag">O Projeto em Ação · Vídeos &amp; Fotos</span>
+            <h2 id="vitrine-heading">Músico de Apoio e Banda RAC &amp; Roll no Palco e na Sala de Música</h2>
+            <p>Registros reais de apresentações, oficinas e ações comunitárias no IFSC Câmpus São José — evidência concreta de impacto educacional e cultural para estudantes, comunidade e parceiros.</p>
+          </header>
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+            <a href="galeria.html" class="btn btn-primary btn-sm">Ver Galeria Completa →</a>
+            <a href="https://www.youtube.com/@musicoapoioifscsje" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Canal no YouTube ↗</a>
+          </div>
+        </div>
+""" + render_carousel("home", "carrossel-home", "Vitrine de vídeos e fotos do Projeto Músico de Apoio e Banda RAC & Roll", '<a href="parcerias.html" class="btn btn-primary btn-sm">Apoie o Ciclo 2027 →</a>') + """
+      </div>
+    </section>
+
     <section class="section section--alt" aria-labelledby="hub-heading">
       <div class="container">
         <header class="section-header">
           <span class="section-tag">Ecossistema do Portal</span>
           <h2 id="hub-heading">Explore os Núcleos e Subpáginas</h2>
-          <p>Utilize os menus expansíveis no topo ou acesse diretamente cada área temática do programa.</p>
+          <p>Utilize os menus expansíveis no topo ou acesse diretamente cada área temática do projeto.</p>
         </header>
 
         <div class="grid-3">
           <a href="projeto.html" class="hub-card card--accent-green" data-searchable>
-            <span class="pill">Guarda-Chuva · 4 Subpáginas</span>
+            <span class="pill">Projeto &amp; Frentes · 4 Subpáginas</span>
             <h3>Projetos &amp; Parcerias 2027</h3>
             <p>Músico de Apoio (PHC/PPE e Editais), Banda RAC &amp; Roll (Prof. Jorge Luiz Pereira), Roadmap 2027 e Vitrine de Parcerias &amp; Captação.</p>
             <span class="hub-card__cta">Ver Projetos e Parcerias →</span>
@@ -370,25 +495,26 @@ INDEX_BODY = """    <section class="hero" id="inicio" aria-labelledby="hero-head
     </section>"""
 
 # ============================================================================
-# 2A. PROJETO.HTML — HUB GUARDA-CHUVA DE PROJETOS + METODOLOGIA BASE
+# 2A. PROJETO.HTML — PROJETO DE PESQUISA MÚSICO DE APOIO + METODOLOGIA BASE
 # ============================================================================
 PROJETO_BODY = page_hero(
     [("Projetos", "projeto.html"), ("Músico de Apoio", None)],
-    "Projetos · Programa Guarda-Chuva Músico de Apoio",
-    "O Músico de Apoio atua como um ecossistema guarda-chuva no IFSC Câmpus São José, reunindo pesquisa aplicada, bandas estudantis, formação por pares e novas iniciativas musicais."
+    "Projeto de Pesquisa · Músico de Apoio",
+    "O Músico de Apoio é um projeto de pesquisa com fins educacionais e de bem-estar ao jovem educando no IFSC Câmpus São José, desenvolvido com recursos do edital PROPPI/DAE via Reitoria, articulando formação por pares, prática de banda e parcerias musicais."
 ) + """
     <section class="section">
       <div class="container">
-        <!-- Subprojetos abrigados sob o guarda-chuva -->
+        <!-- Frentes e iniciativas integradas ao projeto -->
         <header class="section-header">
-          <span class="section-tag">Subprojetos Integrados</span>
-          <h2>Iniciativas Abrigadas pelo Programa</h2>
+          <span class="section-tag">Frentes e Parcerias Integradas</span>
+          <h2>Iniciativas Articuladas pelo Projeto</h2>
         </header>
         <div class="grid-4" style="margin-bottom:2.75rem;">
           <div class="card card--accent-green" data-searchable>
             <span class="pill">Núcleo Principal · Editais 12/2025 e 16/2026</span>
             <h3>Músico de Apoio (Pesquisa &amp; Tutoria)</h3>
             <p>Validação da tutoria musical por pares (PHC/PPE), Sala de Música acústica e integração interdisciplinar com a <em>Sinfonia da Permanência</em>.</p>
+            <p style="font-size:0.84rem;margin-top:0.25rem;"><a href="https://ensino-ifsc.hloliveira.workers.dev/nedec/projetos.html#musico-apoio-pesquisa" target="_blank" rel="noopener noreferrer">Ficha oficial do projeto no NeDEC / CNPq ↗</a></p>
             <span style="font-size:0.82rem;font-weight:700;color:var(--ifsc-verde-escuro);margin-top:auto;">Você está nesta página ↓</span>
           </div>
           <a href="projeto-rac-and-roll.html" class="hub-card card--accent-red" data-searchable>
@@ -478,7 +604,7 @@ RAC_BODY = page_hero(
           </article>
 
           <article class="card card--accent-green" data-searchable>
-            <span class="pill">Integração com o Programa Guarda-Chuva</span>
+            <span class="pill">Integração com o Projeto Músico de Apoio</span>
             <h3>Sinergia RAC &amp; Roll + Músico de Apoio</h3>
             <p>
               A parceria entre a <strong>RAC &amp; Roll</strong> e o <strong>Músico de Apoio</strong> cria uma trilha contínua de desenvolvimento musical dentro do IFSC Câmpus São José:
@@ -490,6 +616,15 @@ RAC_BODY = page_hero(
               <li><strong>Espaço em Expansão:</strong> esta página receberá o histórico de formações, galeria oficial, repertórios e agenda de ensaios da banda.</li>
             </ul>
           </article>
+        </div>
+
+        <header class="section-header" style="margin-top:0.5rem;">
+          <span class="section-tag">Vídeos &amp; Fotos da Banda</span>
+          <h2>Banda RAC &amp; Roll em Cena</h2>
+          <p>Registros de apresentações ao vivo no IFSC Câmpus São José, integrados ao canal oficial do projeto no YouTube.</p>
+        </header>
+        <div style="margin-bottom:2.25rem;">
+""" + render_carousel("rac", "carrossel-rac", "Vídeos e fotos da Banda RAC & Roll", '<a href="https://www.youtube.com/@musicoapoioifscsje" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Canal no YouTube ↗</a>') + """
         </div>
 
         <div class="card" data-searchable>
@@ -576,14 +711,14 @@ FUTUROS_BODY = page_hero(
 PARCERIAS_BODY = page_hero(
     [("Projetos", "projeto.html"), ("Parcerias &amp; Captação 2027", None)],
     "Parcerias &amp; Captação Institucional (Ciclo 2027)",
-    "Vitrine técnica e apartidária de apoio ao Programa Músico de Apoio &amp; Sinfonia da Permanência (IFSC Câmpus São José): entregas comprovadas em 2026, rubricas de investimento 2027 e vias legais de fomento."
+    "Vitrine técnica e apartidária de apoio ao Projeto Músico de Apoio &amp; Sinfonia da Permanência (IFSC Câmpus São José): entregas comprovadas em 2026, rubricas de investimento 2027 e vias legais de fomento."
 ) + """
     <section class="section">
       <div class="container">
         <!-- Provas de Entrega 2026 -->
         <header class="section-header">
           <span class="section-tag">Retorno Institucional Comprovado</span>
-          <h2>Por que Investir no Programa Músico de Apoio?</h2>
+          <h2>Por que Investir no Projeto Músico de Apoio?</h2>
           <p>Enquadrado na <strong>Manutenção e Desenvolvimento do Ensino (MDE — LDB)</strong>, o projeto combate a evasão escolar no Ensino Médio Integrado por meio de inclusão, protagonismo discente e ciência aplicada.</p>
         </header>
 
@@ -604,6 +739,16 @@ PARCERIAS_BODY = page_hero(
             <span class="metric-value">6 ODS ONU</span>
             <span class="metric-label">ODS 3, 4, 10, 11, 12 e 13 + inclusão PNAES/NAPNE</span>
           </div>
+        </div>
+
+        <!-- Evidências Visuais de Impacto Social e Execução Real -->
+        <header class="section-header">
+          <span class="section-tag">Provas Visuais de Entrega · IFSC São José</span>
+          <h2>O Projeto em Ação: Evidências para Editais e Parcerias</h2>
+          <p>Registros concretos da Sala de Música em funcionamento, apresentações no auditório do câmpus e transmissão estadual ao vivo — demonstrando capacidade real de execução e retorno social do investimento público.</p>
+        </header>
+        <div style="margin-bottom:2.75rem;">
+""" + render_carousel("parcerias", "carrossel-parcerias", "Provas visuais de execução do Projeto Músico de Apoio", '<a href="galeria.html" class="btn btn-primary btn-sm">Ver Acervo Completo →</a>') + """
         </div>
 
         <!-- 3 Frentes de Investimento 2027 -->
@@ -870,7 +1015,7 @@ EVENTOS_BODY = page_hero(
 EVENTOS_2027_BODY = page_hero(
     [("Eventos", "eventos.html"), ("Agenda &amp; Eventos 2027", None)],
     "Agenda &amp; Eventos Previstos — Ciclo 2027",
-    "Calendário anual de apresentações culturais, oficinas abertas e eventos científicos nos quais o Programa Músico de Apoio e seus projetos integrados participarão ao longo de 2027."
+    "Calendário anual de apresentações culturais, oficinas abertas e eventos científicos nos quais o Projeto Músico de Apoio e suas frentes integradas participarão ao longo de 2027."
 ) + """
     <section class="section">
       <div class="container">
@@ -906,7 +1051,7 @@ EVENTOS_2027_BODY = page_hero(
               <tr>
                 <td class="mono">Outubro / 2027</td>
                 <td><strong>SNCT &amp; Mostra Científica Cultural (MCC 2027) / SEPEI</strong> — Culminância da <em>Sinfonia da Permanência</em> no Domo 2V e socialização científica.</td>
-                <td>Todos os Projetos do Guarda-Chuva</td>
+                <td>Projeto Músico de Apoio e Frentes Integradas</td>
                 <td><span class="pill">Marco Principal</span></td>
               </tr>
               <tr>
@@ -925,7 +1070,53 @@ EVENTOS_2027_BODY = page_hero(
           <p>À medida que cada evento de 2027 for confirmado e realizado, esta página será atualizada com datas exatas, links de transmissão, registros fotográficos e certificados institucionais — mantendo o histórico completo organizado por ano no submenu <strong>Eventos</strong>.</p>
         </div>
 
-""" + pager(("eventos.html", "Portfólio 2026"), ("tecnologia-social.html", "Tecnologia Social")) + """
+""" + pager(("eventos.html", "Portfólio 2026"), ("galeria.html", "Galeria de Vídeos &amp; Fotos")) + """
+      </div>
+    </section>"""
+
+# ============================================================================
+# 4C. GALERIA.HTML — GALERIA COMPLETA DE VÍDEOS & FOTOS (FILTRÁVEL)
+# ============================================================================
+GALERIA_BODY = page_hero(
+    [("Eventos", "eventos.html"), ("Galeria de Vídeos &amp; Fotos", None)],
+    "Galeria de Vídeos &amp; Fotos",
+    "Acervo audiovisual oficial do Projeto Músico de Apoio e da Banda RAC &amp; Roll no IFSC Câmpus São José — vídeos sob demanda do YouTube (sem reprodução automática) e fotografias otimizadas."
+) + f"""
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;margin-bottom:1.5rem;">
+          <div class="gallery-filters" role="group" aria-label="Filtrar registros da galeria por tema ou tipo de mídia" style="margin-bottom:0;">
+            <button type="button" class="gallery-filter-btn" data-gallery-filter="all" aria-pressed="true">Todos ({len(MEDIA_ITEMS)})</button>
+            <button type="button" class="gallery-filter-btn" data-gallery-filter="musico-apoio" aria-pressed="false">Músico de Apoio</button>
+            <button type="button" class="gallery-filter-btn" data-gallery-filter="rac-and-roll" aria-pressed="false">Banda RAC &amp; Roll</button>
+            <button type="button" class="gallery-filter-btn" data-gallery-filter="eventos" aria-pressed="false">Eventos IFSC</button>
+            <button type="button" class="gallery-filter-btn" data-gallery-filter="video" aria-pressed="false">Somente Vídeos</button>
+            <button type="button" class="gallery-filter-btn" data-gallery-filter="photo" aria-pressed="false">Somente Fotos</button>
+          </div>
+          <a href="{YT_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Inscrever-se no YouTube (@musicoapoioifscsje) ↗</a>
+        </div>
+
+        <p class="gallery-status" id="gallery-status" aria-live="polite">Exibindo {len(MEDIA_ITEMS)} registro(s) audiovisual(is) — filtro: Todos ({len(MEDIA_ITEMS)}).</p>
+
+        <div class="gallery-grid" style="margin-bottom:2.5rem;">
+{render_gallery_grid(MEDIA_ITEMS)}
+        </div>
+
+        <div class="card card--accent-green" data-searchable>
+          <span class="pill">Acervos Originais &amp; Conformidade LGPD/ECA</span>
+          <h3>Pastas Completas em Alta Resolução e Canal Oficial</h3>
+          <p>
+            Para fins de prestação de contas, divulgação institucional e editais, os acervos originais permanecem acessíveis nos canais oficiais do projeto. Todos os vídeos carregam exclusivamente sob clique (sem reprodução automática, respeitando o conforto sensorial TEA/NAPNE) e nenhuma imagem individualizada é associada a condição socioeconômica ou atendimento no NAPNE.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.5rem;">
+            <a href="{YT_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Canal Oficial no YouTube ↗</a>
+            <a href="https://drive.google.com/drive/folders/19b-qqgw5ElqcGSa6ewLfSHoE83AjjyEx?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Acervo SNCT / MCC 2026 (Drive) ↗</a>
+            <a href="https://drive.google.com/drive/folders/1a1DQWz-fpDmJqDzLh6jj91_zjrW52owD?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Gravações Feira de Jogos 2026.2 (Drive) ↗</a>
+            <a href="parcerias.html" class="btn btn-secondary btn-sm">Parcerias &amp; Captação 2027 →</a>
+          </div>
+        </div>
+
+""" + pager(("eventos-2027.html", "Agenda &amp; Eventos 2027"), ("tecnologia-social.html", "Tecnologia Social")) + """
       </div>
     </section>"""
 
@@ -972,7 +1163,7 @@ TS_BODY = page_hero(
           <div class="step-box" data-searchable><span class="step-num">4</span><h4>Difusão Aberta</h4><p>Compartilhar apostilas, planos de corte e calculadoras em arquitetura web gratuita.</p></div>
         </div>
 
-""" + pager(("eventos-2027.html", "Agenda &amp; Eventos 2027"), ("apostilas.html", "Apostilas &amp; Materiais")) + """
+""" + pager(("galeria.html", "Galeria de Vídeos &amp; Fotos"), ("apostilas.html", "Apostilas &amp; Materiais")) + """
       </div>
     </section>"""
 
@@ -1295,7 +1486,7 @@ EQUIPE_BODY = page_hero(
           <article class="card card--accent-blue" data-searchable>
             <span class="pill pill--blue">Colaboração &amp; Física</span>
             <h3>Prof. Humberto Luz Oliveira</h3>
-            <p>Pesquisador Colaborador · Física Acústica, Arquitetura Web e Tecnologia Social (NeDEC · IFSC Câmpus São José).</p>
+            <p>Pesquisador Colaborador · Física Acústica, Arquitetura Web e Tecnologia Social (<a href="https://ensino-ifsc.hloliveira.workers.dev/nedec/" target="_blank" rel="noopener noreferrer">NeDEC</a> · IFSC Câmpus São José).</p>
           </article>
           <article class="card card--accent-red" data-searchable>
             <span class="pill pill--red">Parceria · Sinfonia</span>
@@ -1323,12 +1514,13 @@ EQUIPE_BODY = page_hero(
           <div class="ods-card" data-searchable><span class="ods-badge">ODS 13</span><div><h4>Ação Contra Mudança do Clima</h4><p>Conscientização crítica sobre ciclos biogeoquímicos e persistência secular de polímeros.</p></div></div>
         </div>
 
-        <div class="ethics-box" data-searchable>
-          <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Declaração de Acessibilidade Digital, LGPD/ECA e Direitos Autorais</h2>
+        <div class="ethics-box" id="declaracao-etica" data-searchable>
+          <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Declaração de Acessibilidade Digital, LGPD/ECA, Direitos Autorais e Transparência em IAG</h2>
           <ul class="check-list">
             <li><strong>Acessibilidade (eMAG 3.1 · WCAG 2.2 AA · ABNT NBR 17225):</strong> navegação por teclado (<span class="mono">Alt+1</span> a <span class="mono">Alt+5</span>), menus expansíveis acessíveis por teclado e leitor de tela, alto contraste persistente, ajuste de fonte, VLibras oficial e proteção sensorial sem reprodução automática.</li>
             <li><strong>LGPD e Estatuto da Criança e do Adolescente (ECA):</strong> nenhum registro audiovisual ou nome individualizado de discente é associado à condição socioeconômica (IVS) ou a atendimento educacional específico (NAPNE).</li>
             <li><strong>Direitos Autorais (Lei nº 9.610/1998):</strong> paródias didáticas do Aulão de Vestibular são incorporadas diretamente da transmissão oficial do IFSC (Art. 47); fonogramas comerciais de <em>covers</em> não são hospedados neste servidor.</li>
+            <li><strong>Transparência no Uso de Inteligência Artificial Generativa (IAG):</strong> este portal utiliza tecnologia de IAG da Google de forma experimental como ferramenta de apoio ao desenvolvimento do código estático (HTML5/CSS3/JS) e à verificação de funcionalidades de acessibilidade (eMAG 3.1, WCAG 2.2 AA e TEA/NAPNE). Toda a concepção pedagógica, revisão científica, validação técnica e responsabilidade institucional são integralmente humanas (servidores do IFSC), e o portal não coleta nem submete dados pessoais de estudantes a sistemas de IA.</li>
           </ul>
         </div>
 
@@ -1337,16 +1529,17 @@ EQUIPE_BODY = page_hero(
     </section>"""
 
 PAGES = [
-    ("index.html", "Início", "Portal guarda-chuva do Programa Músico de Apoio, Banda RAC & Roll e Sinfonia da Permanência — IFSC Câmpus São José.", INDEX_BODY, ""),
-    ("projeto.html", "Projetos · Músico de Apoio", "Programa guarda-chuva Músico de Apoio, metodologia PHC/PPE, Sala de Música e editais PROPPI/DAE.", PROJETO_BODY, ""),
+    ("index.html", "Início", "Portal do Projeto de Pesquisa Músico de Apoio (Edital PROPPI/DAE — Reitoria IFSC), Banda RAC & Roll e Sinfonia da Permanência — IFSC Câmpus São José.", INDEX_BODY, ""),
+    ("projeto.html", "Projetos · Músico de Apoio", "Projeto de Pesquisa Músico de Apoio (Edital PROPPI/DAE via Reitoria), metodologia PHC/PPE, Sala de Música e ações educacionais e de bem-estar no IFSC São José.", PROJETO_BODY, ""),
     ("projeto-rac-and-roll.html", "Banda RAC & Roll", "Projeto musical Banda RAC & Roll organizado pelo Prof. Jorge Luiz Pereira no IFSC Câmpus São José.", RAC_BODY, ""),
-    ("projetos-futuros.html", "Projetos Futuros · Ciclo 2027", "Roadmap de prospecção 2027: Caderno de Eco-Lutheria, Livro de Coletâneas Multimídia e expansão do Programa Músico de Apoio.", FUTUROS_BODY, ""),
-    ("parcerias.html", "Parcerias & Captação 2027", "Vitrine institucional de parcerias e captação 2027 para o Programa Músico de Apoio: Ação 20RL, Ação 2994 (PNAES) e FEESC.", PARCERIAS_BODY, ""),
+    ("projetos-futuros.html", "Projetos Futuros · Ciclo 2027", "Roadmap de prospecção 2027: Caderno de Eco-Lutheria, Livro de Coletâneas Multimídia e expansão do Projeto Músico de Apoio.", FUTUROS_BODY, ""),
+    ("parcerias.html", "Parcerias & Captação 2027", "Vitrine institucional de parcerias e captação 2027 para o Projeto Músico de Apoio: Ação 20RL, Ação 2994 (PNAES) e FEESC.", PARCERIAS_BODY, ""),
     ("oficinas.html", "Oficinas & Estúdio Digital", "Oficinas musicais cooperativas e Estúdio Digital (Metrônomo e Diapasão Web Audio) no IFSC São José.", OFICINAS_BODY, ""),
     ("eventos.html", "Eventos · Portfólio 2026", "Portfólio público 2026: SNCT/MCC, Aulão de Vestibular no YouTube Live e Feira de Jogos 2026.2.", EVENTOS_BODY, ""),
-    ("eventos-2027.html", "Eventos · Agenda 2027", "Calendário previsto de eventos e apresentações culturais do Programa Músico de Apoio em 2027.", EVENTOS_2027_BODY, ""),
+    ("eventos-2027.html", "Eventos · Agenda 2027", "Calendário previsto de eventos e apresentações culturais do Projeto Músico de Apoio em 2027.", EVENTOS_2027_BODY, ""),
+    ("galeria.html", "Galeria de Vídeos & Fotos", "Galeria audiovisual filtrável com vídeos do YouTube sob demanda e fotos do Projeto Músico de Apoio e Banda RAC & Roll no IFSC São José.", GALERIA_BODY, ""),
     ("tecnologia-social.html", "Tecnologia Social", "Manual de Implementação Músico de Apoio e replicabilidade na Rede Federal.", TS_BODY, ""),
-    ("apostilas.html", "Apostilas & Materiais Didáticos", "Apostilas de bateria, violão (dedos-pivô) e acervo aberto do Programa Músico de Apoio.", APOSTILAS_BODY, ""),
+    ("apostilas.html", "Apostilas & Materiais Didáticos", "Apostilas de bateria, violão (dedos-pivô) e acervo aberto do Projeto Músico de Apoio.", APOSTILAS_BODY, ""),
     ("sinfonia-inovacao.html", "Sinfonia & Inovação · Calculadoras", "Parceria Sinfonia da Permanência (Fábio Henrique de Carvalho Bartelega) e Calculadoras Client-Side de Tubofones PVC e Domo Geodésico 2V.", SINFONIA_BODY, '  <script src="assets/js/calculadoras.js"></script>\n'),
     ("sinfonia-bncc.html", "Sinfonia & Inovação · Matriz BNCC", "Matriz Interdisciplinar BNCC (5 UCs / 11 habilidades) e Trilha dos 7 Encontros Formativos.", SINFONIA_BNCC_BODY, ""),
     ("equipe.html", "Equipe e Ética", "Equipe executora, parceria Sinfonia da Permanência, 6 ODS da ONU, acessibilidade e conformidade LGPD/ECA.", EQUIPE_BODY, ""),
@@ -1359,15 +1552,15 @@ for fname, title, desc, body, extra in PAGES:
     generated_files.add(fname)
     print(f"GENERATED: {fname:<26} ({len(html):,} bytes)")
 
-# Link integrity check across all 12 HTML pages
+# Link & local asset integrity check across all generated HTML pages
 broken = []
 for fname in sorted(generated_files):
     txt = (OUT / fname).read_text(encoding="utf-8")
-    for href in re.findall(r'href="([^"]+)"', txt):
-        if href.startswith(("http", "#", "mailto:")):
+    for attr_val in re.findall(r'(?:href|src)="([^"]+)"', txt):
+        if attr_val.startswith(("http", "#", "mailto:", "data:")):
             continue
-        target = OUT / href
+        target = OUT / attr_val.split("#", 1)[0]
         if not target.exists():
-            broken.append((fname, href))
-assert not broken, f"BROKEN LINKS: {broken}"
-print(f"LINK CHECK OK: 100% of internal links valid across {len(generated_files)} pages!")
+            broken.append((fname, attr_val))
+assert not broken, f"BROKEN LINKS/ASSETS: {broken}"
+print(f"LINK CHECK OK: 100% of internal links and local assets valid across {len(generated_files)} pages!")

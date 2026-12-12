@@ -178,20 +178,128 @@
   });
 
   // Carregamento sob demanda do YouTube (Respeito Sensorial TEA: SEM autoplay)
-  document.querySelectorAll('[data-yt-load]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const videoId = btn.getAttribute('data-yt-load');
-      const container = btn.closest('.video-facade');
-      if (!container || !videoId) return;
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&mute=1`;
-      iframe.title = btn.getAttribute('data-yt-title') || 'Vídeo oficial do Projeto Músico de Apoio';
-      iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      container.innerHTML = '';
-      container.appendChild(iframe);
+  function bindYtLoadButtons(root = document) {
+    root.querySelectorAll('[data-yt-load]').forEach((btn) => {
+      if (btn.dataset.ytBound === '1') return;
+      btn.dataset.ytBound = '1';
+      btn.addEventListener('click', () => {
+        const videoId = btn.getAttribute('data-yt-load');
+        const container = btn.closest('.video-facade');
+        if (!container || !videoId) return;
+        if (!container.dataset.facadeHtml) {
+          container.dataset.facadeHtml = container.innerHTML;
+        }
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&mute=1`;
+        iframe.title = btn.getAttribute('data-yt-title') || 'Vídeo oficial do Projeto Músico de Apoio';
+        iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        container.innerHTML = '';
+        container.appendChild(iframe);
+      });
     });
+  }
+  bindYtLoadButtons();
+
+  function resetVideosIn(el) {
+    if (!el) return;
+    el.querySelectorAll('.video-facade').forEach((fac) => {
+      if (fac.dataset.facadeHtml && fac.querySelector('iframe')) {
+        fac.innerHTML = fac.dataset.facadeHtml;
+        bindYtLoadButtons(fac);
+      }
+    });
+  }
+
+  // Carrosséis Multimídia Acessíveis (navegação manual: ZERO autoplay)
+  document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+    if (!slides.length) return;
+    const prevBtn = carousel.querySelector('[data-carousel-prev]');
+    const nextBtn = carousel.querySelector('[data-carousel-next]');
+    const counter = carousel.querySelector('[data-carousel-counter]');
+    const live = carousel.querySelector('[data-carousel-live]');
+    const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
+    let current = 0;
+
+    function goTo(index, announce = true) {
+      const nextIdx = (index + slides.length) % slides.length;
+      if (nextIdx === current && slides[current].classList.contains('is-active')) return;
+      resetVideosIn(slides[current]);
+      slides.forEach((s, i) => {
+        const active = i === nextIdx;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      dots.forEach((d, i) => {
+        const active = i === nextIdx;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+      current = nextIdx;
+      if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+      if (announce && live) {
+        const titleEl = slides[current].querySelector('h3');
+        const label = titleEl ? titleEl.textContent.trim() : `Slide ${current + 1}`;
+        live.textContent = `Item ${current + 1} de ${slides.length}: ${label}`;
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(current + 1);
+      }
+    });
+
+    // Deslize tátil (touch) em dispositivos móveis
+    let touchStartX = null;
+    carousel.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    carousel.addEventListener('touchend', (e) => {
+      if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 48) {
+        goTo(dx < 0 ? current + 1 : current - 1);
+      }
+    }, { passive: true });
+
+    goTo(0, false);
   });
+
+  // Filtros Acessíveis da Galeria Completa (galeria.html)
+  const filterBtns = Array.from(document.querySelectorAll('[data-gallery-filter]'));
+  const galleryItems = Array.from(document.querySelectorAll('[data-gallery-item]'));
+  const galleryStatus = document.getElementById('gallery-status');
+  if (filterBtns.length && galleryItems.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-gallery-filter') || 'all';
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        let count = 0;
+        galleryItems.forEach((item) => {
+          const cat = item.getAttribute('data-category') || '';
+          const type = item.getAttribute('data-type') || '';
+          const match = filter === 'all' || cat === filter || type === filter;
+          if (!match) resetVideosIn(item);
+          item.hidden = !match;
+          if (match) count++;
+        });
+        if (galleryStatus) {
+          galleryStatus.textContent = `Exibindo ${count} registro(s) audiovisual(is) — filtro: ${btn.textContent.trim()}.`;
+        }
+      });
+    });
+  }
 
   // =========================================================================
   // MOTOR WEB AUDIO COMPARTILHADO (Acionado SOMENTE por clique do usuário)
