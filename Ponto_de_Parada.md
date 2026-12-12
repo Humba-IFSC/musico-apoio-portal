@@ -1,6 +1,6 @@
 # 📌 Ponto de Parada — Portal Projeto Músico de Apoio & Sinfonia da Permanência
 
-**Última atualização válida:** 12/12/2026 (19h30)  
+**Última atualização válida:** 12/12/2026 (19h42)  
 **Versão atual do site:** `v3.6` (Arquitetura Multipágina 14 páginas · Carrossel Multimídia Acessível + Galeria Filtrável `galeria.html` + 7 vídeos YouTube `@musicoapoioifscsje` + 7 fotos WebP otimizadas + Cloudflare Workers Version ID `b0c6cb8a-bf3e-448d-8383-d77f837d8811`)  
 **Desenvolvido por:** Prof. Humberto Luz Oliveira — IFSC Câmpus São José  
 **Diretório local do portal:** `musico-apoio/site-2027/`  
@@ -98,9 +98,23 @@ Criados os 3 documentos táticos de planejamento e captação (mantidos fora do 
 
 ## 📋 Próximos Passos Sugeridos (Backlog para Próximas Sessões)
 
+### 🧭 Onde Paramos & Recados Diretos para a Próxima Sessão (12/12/2026)
+
+1. **Canal Oficial do YouTube criado e integrado:** `Projeto Músico de Apoio — IFSC São José` (`https://www.youtube.com/@musicoapoioifscsje`, ID `UCFr1cuIVfgErmg5jRUmwQFA`).
+2. **Já estão no ar na `v3.6` (14 registros em `scripts/galeria_dados.json`):**
+   - **7 vídeos no YouTube:** 5 da Banda RAC & Roll na Feira de Jogos 2026.2 (`zLS7ShNT5zo`, `RKaf_Ou_gNs`, `7Mv1wv8KrrA`, `qN4E_m-SGig`, `jYD6ztZh4Fs`), 1 do evento de encerramento do IFSC / projeto da Prof.ª Deise (`2VpOsZeIoUo`) e 1 do Aulão Musical de Vestibular (`t1BAm_mXt-0`).
+   - **7 fotos `.webp` otimizadas** (694 KB no total) em `assets/img/galeria/`.
+3. **O que fazer na próxima sessão para expandir a galeria e o carrossel:**
+   - [ ] **Subir os vídeos restantes do Google Drive** para o canal `@musicoapoioifscsje` — especialmente para popular a **Playlist dos Alunos do Projeto Músico de Apoio** (ensaios, oficinas e apresentações).
+   - [ ] **Vídeos que estão no outro canal do mesmo Gmail (`hloliveira@gmail.com`):** lembrar que o YouTube não transfere vídeos individuais entre canais — escolher entre **(a)** reenviar no canal `@musicoapoioifscsje` (a partir do Drive/PC ou baixando do Studio) ou **(b)** mantê-los públicos no outro canal e apenas adicioná-los às playlists de `@musicoapoioifscsje` e ao catálogo do site.
+   - [ ] **Links completos das Playlists (opcional):** quando as playlists (*Banda RAC & Roll* e *Alunos do Projeto*) estiverem prontas, enviar os links completos para incluir botões diretos na página `galeria.html`.
+   - [ ] **Como adicionar novos itens em 1 minuto:** colocar novas fotos em `site-2027/assets/img/galeria/` e mandar os novos links do YouTube ao agente `maestro-web-musico-apoio` para converter em `.webp`, atualizar `scripts/galeria_dados.json`, rodar `python3 scripts/build_site.py`, publicar com Node 22 (`PATH=/home/humba/.nvm/versions/node/v22.23.2/bin:$PATH npx wrangler deploy`) e dar `git push`.
+
+### 📌 Backlog Geral do Portal
+
 - [x] **Publicação Oficial (Deploy):** Repositório GitHub público criado (`https://github.com/Humba-IFSC/musico-apoio-portal`) e publicado no Cloudflare (`https://musico-apoio-ifsc-sje.hloliveira.workers.dev`), 100% aberto e sem senha de acesso. ✅ CONCLUÍDO (21/11/2026; URL renomeada em 22/11/2026)
-- [ ] **E-book Vol. 1 das Oficinas (3 Músicas), Detalhamento Didático e Vídeos dos Eventos 2026:** Publicar no portal (`apostilas.html`, `oficinas.html` e `eventos.html`) o E-book completo das oficinas (*Sangue Latino*, *La Bella Luna* e *Preta Pretinha* — Edição Inclusiva NAPNE + Oficina Avançada), o detalhamento pedagógico das oficinas realizadas e os vídeos de ensaios e apresentações de 2026 (23ª SNCT/8ª MCC, Aulão de Vestibular e Feira de Jogos 2026.2), aplicando a estratégia simplificada de conformidade LGPD/ECA abaixo (divulgação cultural/extensionista institucional, sem necessidade de trâmite no CEPSH).
-- [ ] **Galeria de Imagens Autorizadas:** Inserir fotos da Sala de Música, da Banda RAC & Roll e dos eventos (somente com TALE/autorização de imagem, respeitando LGPD/ECA).
+- [x] **Carrossel Multimídia & Galeria Inicial (`v3.6`):** Carrossel acessível (zero autoplay, YouTube sob demanda, Alto Contraste) implantado em `index.html`, `parcerias.html`, `projeto-rac-and-roll.html` e nova subpágina filtrável `galeria.html`, com 7 vídeos e 7 fotos `.webp` otimizadas. ✅ CONCLUÍDO — *em expansão contínua conforme novos vídeos/fotos forem enviados* (12/12/2026)
+- [ ] **E-book Vol. 1 das Oficinas (3 Músicas) e Detalhamento Didático:** Publicar no portal (`apostilas.html` e `oficinas.html`) o E-book completo das oficinas (*Sangue Latino*, *La Bella Luna* e *Preta Pretinha* — Edição Inclusiva NAPNE + Oficina Avançada) e o detalhamento pedagógico das oficinas realizadas, aplicando a estratégia simplificada de conformidade LGPD/ECA abaixo.
 - [ ] **Downloads de PDFs Públicos:** Adicionar na página `apostilas.html` e `tecnologia-social.html` os links de download das apostilas finais e do *Manual de Implementação* assim que revisados para difusão pública.
 - [ ] **Expansão 2027:** Quando as novas iniciativas de 2027 deixarem de ser sigilosas, acionar o agente `maestro-web-musico-apoio` para criar as subpáginas dedicadas dentro do submenu **Projetos ▾** e atualizar a **Agenda 2027**.
 - [ ] **Integração com o Portal Ensino IFSC:** Substituir ou redirecionar o antigo `musico-apoio/index.html` para o novo domínio público do portal após a publicação definitiva.
