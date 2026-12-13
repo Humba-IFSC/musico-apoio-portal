@@ -1,8 +1,19 @@
 {
   "name": "musico-apoio-ifsc-sje",
   "compatibility_date": "2025-10-01",
+  "workers_dev": true,
   "assets": {
     "directory": "."
-  }
+  },
+  "routes": [
+    {
+      "pattern": "musicodeapoio.mus.br",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.musicodeapoio.mus.br",
+      "custom_domain": true
+    }
+  ]
 }
 

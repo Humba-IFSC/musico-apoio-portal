@@ -1,11 +1,11 @@
 # 📌 Ponto de Parada — Portal Projeto Músico de Apoio & Sinfonia da Permanência
 
-**Última atualização válida:** 12/12/2026 (19h42)  
-**Versão atual do site:** `v3.6` (Arquitetura Multipágina 14 páginas · Carrossel Multimídia Acessível + Galeria Filtrável `galeria.html` + 7 vídeos YouTube `@musicoapoioifscsje` + 7 fotos WebP otimizadas + Cloudflare Workers Version ID `b0c6cb8a-bf3e-448d-8383-d77f837d8811`)  
+**Última atualização válida:** 12/12/2026 (22h48)  
+**Versão atual do site:** `v3.6` (Arquitetura Multipágina 14 páginas · Domínio Oficial **`https://musicodeapoio.mus.br`** + `www.musicodeapoio.mus.br` ativo com HTTPS no Cloudflare Workers · Carrossel Multimídia Acessível + Galeria Filtrável `galeria.html` + 7 vídeos YouTube `@musicoapoioifscsje` + 7 fotos WebP otimizadas)  
 **Desenvolvido por:** Prof. Humberto Luz Oliveira — IFSC Câmpus São José  
 **Diretório local do portal:** `musico-apoio/site-2027/`  
 **Repositório GitHub (Público):** https://github.com/Humba-IFSC/musico-apoio-portal  
-**Portal Online (Cloudflare Pages / Static Assets — Acesso Público sem Senha):** https://musico-apoio-ifsc-sje.hloliveira.workers.dev
+**Portal Online Oficial (Domínio Próprio · HTTPS Cloudflare):** https://musicodeapoio.mus.br *(espelho legado: `https://musico-apoio-ifsc-sje.hloliveira.workers.dev`)*
 
 ---
 
@@ -118,7 +118,8 @@ Criados os 3 documentos táticos de planejamento e captação (mantidos fora do 
 - [ ] **Downloads de PDFs Públicos:** Adicionar na página `apostilas.html` e `tecnologia-social.html` os links de download das apostilas finais e do *Manual de Implementação* assim que revisados para difusão pública.
 - [ ] **Expansão 2027:** Quando as novas iniciativas de 2027 deixarem de ser sigilosas, acionar o agente `maestro-web-musico-apoio` para criar as subpáginas dedicadas dentro do submenu **Projetos ▾** e atualizar a **Agenda 2027**.
 - [ ] **Integração com o Portal Ensino IFSC:** Substituir ou redirecionar o antigo `musico-apoio/index.html` para o novo domínio público do portal após a publicação definitiva.
-- [ ] **Domínio Próprio (`.mus.br` / `.com.br`) + Página-Vitrine no Portal IFSC (DIRCOM):** Registrar domínio próprio no Registro.br (ex.: `musicodeapoio.mus.br` — verificado **LIVRE** em 12/12/2026, R$ 40/ano), vincular gratuitamente como *Custom Domain* no Cloudflare Workers, responder à Nadia (DIRCOM) solicitando a página institucional enxuta em `ifsc.edu.br/web/campus-sao-jose/` com link para o portal externo e atualizar o QR Code do Dossiê Executivo.
+- [x] **Domínio Próprio Oficial (`https://musicodeapoio.mus.br`):** Registrado no Registro.br (`musicodeapoio.mus.br`), DNS migrado para Cloudflare (`maleah.ns.cloudflare.com` / `vasilii.ns.cloudflare.com`), vinculado em `wrangler.jsonc` (`musicodeapoio.mus.br` e `www.musicodeapoio.mus.br`) e validado ao vivo em **HTTP/2 200 + HTTPS**. ✅ CONCLUÍDO (12/12/2026)
+- [ ] **Pós-ativação do Domínio:** Responder à Nadia (DIRCOM) solicitando a página-vitrine enxuta em `ifsc.edu.br/web/campus-sao-jose/musico-de-apoio` com link para `https://musicodeapoio.mus.br`, atualizar o link na descrição do YouTube (`@musicoapoioifscsje`) e regenerar o QR Code do `DOSSIE_EXECUTIVO_CAPTACAO_2027.pdf`.
 
 ### 🎬 Estratégia Simplificada para Divulgação do E-book, Oficinas e Vídeos 2026 (Menores · LGPD · ECA — Via Institucional)
 
