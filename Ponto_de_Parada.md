@@ -1,6 +1,6 @@
 # 📌 Ponto de Parada — Portal Projeto Músico de Apoio & Sinfonia da Permanência
 
-**Última atualização válida:** 12/12/2026 (22h48)  
+**Última atualização válida:** 13/12/2026 (21h15)  
 **Versão atual do site:** `v3.6` (Arquitetura Multipágina 14 páginas · Domínio Oficial **`https://musicodeapoio.mus.br`** + `www.musicodeapoio.mus.br` ativo com HTTPS no Cloudflare Workers · Carrossel Multimídia Acessível + Galeria Filtrável `galeria.html` + 7 vídeos YouTube `@musicoapoioifscsje` + 7 fotos WebP otimizadas)  
 **Desenvolvido por:** Prof. Humberto Luz Oliveira — IFSC Câmpus São José  
 **Diretório local do portal:** `musico-apoio/site-2027/`  
@@ -23,6 +23,12 @@ Para manter 100% do design gráfico (cores IFSC, tipografia Open Sans, acessibil
 - **Nome da Skill:** `levadas-fraseados-semanal` (`.agents/skills/levadas-fraseados-semanal/SKILL.md`)
 - **Template de Roteiro:** `.agents/skills/levadas-fraseados-semanal/resources/template-roteiro-lfs.md` (com cópia editável local em `musico-apoio/Prospectar/TEMPLATE_ROTEIRO_LFS.md`)
 - **Finalidade:** planejar, roteirizar e catalogar os episódios de 10 a 15 minutos da série **"Levadas & Fraseados Semanal — Projeto Músico de Apoio (IFSC-SJE)"**, articulando kits multimídia (`MP4`/`MP3`/`PDF`), Abordagem Triangular, adaptações inclusivas (IVS/NAPNE) e o futuro *Livro de Coletâneas Multimídia*.
+
+### Skill de Produção Musical & Partituras (Fábrica de Partituras — Validada em 13/12/2026)
+- **Nome da Skill:** `fabrica-partituras-musico-apoio` (`.agents/skills/fabrica-partituras-musico-apoio/SKILL.md`)
+- **Scripts reutilizáveis:** `scripts/analisar_harmonia.py`, `scripts/montar_mscz_cifrado.py`, `scripts/gerar_partes_instrumento.py` e `scripts/gerar_irealpro.py`.
+- **Finalidade:** linha de produção sequencial a partir do **MuScriptor** (`muscriptor.kyutai.org`) + **cifra/letra do Cifra Club** (regra oficial de tonalidade para os alunos) → análise harmônica automática → grade cifrada no padrão **MuseScore `4.7.8` / `4.70+`** (`<harmonyInfo>`) → **partes individuais por instrumento** (*partitura + tablatura + cifras + letras-guia sem sobreposição em `<StaffText>` 8 pt alinhado no tempo 1* + **adaptação automática de Baixo 5 cordas → Baixo 4 cordas `EADG`**) → arquivo nativo **iReal Pro** (`.html` `irealb://` com `1r34LbKcu7` + `obfusc50`), integrado ao fluxo de 11 apps Android em `musico-apoio/Dicas-e-Estudos/FLUXO_TRABALHO_APPS_TEORIA_PRATICA.md`.
+- **Piloto validado (13/12/2026):** *Man in the Mirror* (Michael Jackson — versão Lari Basilio, transcrição Humberto L. Oliveira) em `musico-apoio/Repertorio/Man-In-The-Mirror/lari-basilio-man-in-the-mirror/` (187 cifras, 11 seções, 82 letras-guia limpas, 7 partes individuais incluindo `02b_contrabaixo-4-cordas-eadg.mscz` e `man-in-the-mirror-irealpro.html` testado com sucesso). MuseScore da máquina atualizado para **`4.7.8`** (AppImage em `/opt/musescore/` + `/usr/local/bin/mscore`, Flatpak `4.7.5` removido).
 
 ---
 
@@ -118,6 +124,8 @@ Criados os 3 documentos táticos de planejamento e captação (mantidos fora do 
 - [ ] **Downloads de PDFs Públicos:** Adicionar na página `apostilas.html` e `tecnologia-social.html` os links de download das apostilas finais e do *Manual de Implementação* assim que revisados para difusão pública.
 - [ ] **Expansão 2027:** Quando as novas iniciativas de 2027 deixarem de ser sigilosas, acionar o agente `maestro-web-musico-apoio` para criar as subpáginas dedicadas dentro do submenu **Projetos ▾** e atualizar a **Agenda 2027**.
 - [ ] **Integração com o Portal Ensino IFSC:** Substituir ou redirecionar o antigo `musico-apoio/index.html` para o novo domínio público do portal após a publicação definitiva.
+- [ ] **Fluxo de Trabalho com 11 Apps Android (Teoria & Prática):** Catálogo e fluxo de 5 etapas salvos em `musico-apoio/Dicas-e-Estudos/FLUXO_TRABALHO_APPS_TEORIA_PRATICA.md` (MuseScore, Ouvido Perfeito, BandLab, Chordbot Lite, Chordify, Clefs, Indaband, Moises, Musical Chord, Songsterr e iReal Pro), integrando Domínio Conceitual e Domínio Metodológico — próximo passo: aplicar a `fabrica-partituras-musico-apoio` nas demais músicas do repertório e avaliar seção de apps recomendados em `oficinas.html`/`apostilas.html`.
+- [ ] **Oficinas 2027 — Trilha de Aprofundamento ("Subir a Régua"):** Sobre o mesmo fluxo da **Fábrica de Partituras** (partitura + tablatura + cifras + letra-guia + iReal Pro), incorporar módulos dedicados de **estudos de arpejos, fraseados, licks, grooves, melodias e solos**, voltados aos estudantes que quiserem aprofundar sua técnica e musicalidade nas oficinas de **2027**.
 - [x] **Domínio Próprio Oficial (`https://musicodeapoio.mus.br`):** Registrado no Registro.br (`musicodeapoio.mus.br`), DNS migrado para Cloudflare (`maleah.ns.cloudflare.com` / `vasilii.ns.cloudflare.com`), vinculado em `wrangler.jsonc` (`musicodeapoio.mus.br` e `www.musicodeapoio.mus.br`) e validado ao vivo em **HTTP/2 200 + HTTPS**. ✅ CONCLUÍDO (12/12/2026)
 - [ ] **Pós-ativação do Domínio:** Responder à Nadia (DIRCOM) solicitando a página-vitrine enxuta em `ifsc.edu.br/web/campus-sao-jose/musico-de-apoio` com link para `https://musicodeapoio.mus.br`, atualizar o link na descrição do YouTube (`@musicoapoioifscsje`) e regenerar o QR Code do `DOSSIE_EXECUTIVO_CAPTACAO_2027.pdf`.
 
@@ -149,6 +157,7 @@ Criados os 3 documentos táticos de planejamento e captação (mantidos fora do 
 *(Evitar usar a sigla `ifsc` no domínio particular para manter conformidade com a Política de Marca da DIRCOM.)*
 
 ### 3. Passos de Ativação após Registro no Registro.br (~15 min)
+1. Registrar o domínio escolhido no **[Registro.br](https://registro.br)** (R$ 40/ano).
 1. Registrar o domínio escolhido no **[Registro.br](https://registro.br)** (R$ 40/ano).
 2. Adicionar o domínio na conta gratuita do **Cloudflare** (onde o Worker `musico-apoio-ifsc-sje` já está ativo) e apontar os 2 Nameservers do Cloudflare no painel do Registro.br.
 3. Vincular o domínio em **Workers & Pages → `musico-apoio-ifsc-sje` → Settings → Domains & Routes → Custom Domain** (HTTPS automático e gratuito).
